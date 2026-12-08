@@ -1,4 +1,4 @@
-import { ChessBoard } from "../../features/chess/components/ChessBoard/ChessBoard";
+import { ChessBoard } from '../../features/chess/components/ChessBoard/ChessBoard';
 
 export function Trainer() {
   return (
