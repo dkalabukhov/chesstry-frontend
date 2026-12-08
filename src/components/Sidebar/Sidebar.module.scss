@@ -1,0 +1,40 @@
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: #191c23;
+  border-right: 1px solid #292d36;
+  flex-shrink: 0;
+}
+
+.logo {
+  padding: 8px 12px 32px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.link {
+  padding: 12px;
+  border-radius: 8px;
+  color: #a5a9b4;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: #252a34;
+    color: #fff;
+  }
+}
+
+.active {
+  background: #293b35;
+  color: #a3e6bd;
+}
