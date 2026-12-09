@@ -14,8 +14,6 @@ type MovePair = {
   black: string | null;
 };
 
-// 'r2qk2r/1p1bbppp/p1nppn2/8/3NPP2/2N5/PPPQ2PP/2KR1B1R b kq - 3 10'
-
 const DEFAULT_POSITION = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
 function makeMovePairs(history: Array<Move>): Array<MovePair> {
