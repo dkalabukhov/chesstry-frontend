@@ -55,7 +55,9 @@ export function ChessBoard() {
     const [game, setGame] = useState<Chess>(new Chess(DEFAULT_POSITION));
     const [redoMoves, setRedoMoves] = useState<Move[]>([]);
     const [userFen, setUserFen] = useState<string>('');
-    const [error, setError] = useState<string | null>(null);
+    const [userPgn, setUserPgn] = useState<string>('');
+    const [fenError, setFenError] = useState<string | null>(null);
+    const [pgnError, setPgnError] = useState<string | null>(null);
 
     function cloneGame(game: Chess): Chess {
         const gameCopy = new Chess(initialFen);
@@ -75,7 +77,7 @@ export function ChessBoard() {
         e.preventDefault();
 
         if (!fen.trim()) {
-            setError('FEN cannot be empty');
+            setFenError('FEN cannot be empty');
             return;
         }
 
@@ -84,12 +86,38 @@ export function ChessBoard() {
             setInitialFen(gameCopy.fen())
             setGame(gameCopy);
             setRedoMoves([]);
-            setError(null);
+            setFenError(null);
         } catch (err) {
             console.error('Invalid fen: ', err)
-            setError('Invalid FEN')
+            setFenError('Invalid FEN')
         }
     }
+
+    function handleLoadPgn(e: SubmitEvent<HTMLFormElement>, pgn: string) {
+    e.preventDefault();
+
+    if (!pgn.trim()) {
+        setPgnError('PGN cannot be empty');
+        return;
+    }
+
+    const gameCopy = new Chess();
+
+    try {
+        gameCopy.loadPgn(pgn);
+
+        const headers = gameCopy.header();
+        const startFen = headers.FEN ?? DEFAULT_POSITION;
+
+        setInitialFen(startFen);
+        setGame(gameCopy);
+        setRedoMoves([]);
+        setPgnError(null);
+    } catch (err) {
+        console.error('Invalid PGN: ', err);
+        setPgnError('Invalid PGN');
+    }
+}
 
     const history = game.history({ verbose: true });
 
@@ -210,19 +238,39 @@ export function ChessBoard() {
 
                 <form onSubmit={(e) => loadPosition(e, userFen)}>
                     <h3>Load FEN</h3>
-                    <input 
+                    <input
                         value={userFen} onChange={(e) => {
-                        setUserFen(e.target.value)
-                        setError(null)
-                        }} 
+                            setUserFen(e.target.value)
+                            setFenError(null)
+                        }}
                         type='text'
                         placeholder="Enter FEN position"
                         className={styles.fenInput}
-                        />
+                    />
                     <button type='submit'>Load</button>
-                    {error && (
-                        <p>{error}</p>
+                    {fenError && (
+                        <p className={styles.error}>{fenError}</p>
                     )}
+                </form>
+
+                <form onSubmit={(e) => handleLoadPgn(e, userPgn)} className={styles.pgnForm}>
+                    <h3>Load PGN</h3>
+
+                    <textarea
+                        value={userPgn}
+                        onChange={(e) => {
+                            setUserPgn(e.target.value);
+                            setPgnError(null);
+                        }}
+                        placeholder="Paste PGN here..."
+                        rows={8}
+                        className={styles.pgnInput}
+                    />
+
+                    <button type="submit">Load PGN</button>
+                    
+                    {pgnError && <p className={styles.error}>{pgnError}</p>}
+
                 </form>
             </div>
         </div>
