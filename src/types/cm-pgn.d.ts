@@ -120,3 +120,28 @@ declare module 'cm-pgn/src/PgnList.js' {
     fetch(url: string): Promise<void>;
   }
 }
+
+declare module 'cm-pgn/src/Header.js' {
+  export const TAGS: {
+    Event: 'Event';
+    Site: 'Site';
+    Date: 'Date';
+    Round: 'Round';
+    White: 'White';
+    Black: 'Black';
+    Result: 'Result';
+    SetUp: 'SetUp';
+    FEN: 'FEN';
+    Variant: 'Variant';
+    [key: string]: string;
+  };
+
+  export class Header {
+    constructor(headerString?: string);
+
+    tags: Record<string, string>;
+
+    clear(): void;
+    render(): string;
+  }
+}
