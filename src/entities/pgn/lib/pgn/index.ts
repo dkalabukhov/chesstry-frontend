@@ -1,1 +1,1 @@
-export { createPgn } from './createPgn'
+export { createPgn } from './createPgn';

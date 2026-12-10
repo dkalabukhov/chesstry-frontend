@@ -9,8 +9,8 @@ type Header = {
 
 export function createPgn({ event, white, black }: Header = {}) {
   const pgn = new Pgn();
+  pgn.header.tags[TAGS.Event] = event ?? '?';
   pgn.header.tags[TAGS.White] = white ?? '?';
   pgn.header.tags[TAGS.Black] = black ?? '?';
-  pgn.header.tags[TAGS.Event] = event ?? '?';
   return pgn;
 }

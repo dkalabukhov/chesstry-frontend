@@ -16,4 +16,7 @@ check:
 fix:
 	$(MAKE) lint-fix format
 
+test:
+	npm test
+
 .PHONY: lint lint-fix format format-check check fix
